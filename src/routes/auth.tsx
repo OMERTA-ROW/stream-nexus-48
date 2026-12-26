@@ -20,7 +20,7 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "reset">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -35,7 +35,13 @@ function AuthPage() {
     e.preventDefault();
     setBusy(true);
     try {
-      if (mode === "signup") {
+      if (mode === "reset") {
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) throw error;
+        toast.success("If an account exists for that email, a reset link is on its way.");
+      } else if (mode === "signup") {
         const { error } = await supabase.auth.signUp({
           email,
           password,
@@ -74,7 +80,7 @@ function AuthPage() {
       <div className="w-full max-w-sm space-y-6">
         <div className="text-center">
           <Link to="/" className="text-sm text-muted-foreground hover:text-foreground">← OmniCast</Link>
-          <h1 className="mt-2 text-2xl font-semibold">{mode === "signin" ? "Sign in" : "Create account"}</h1>
+          <h1 className="mt-2 text-2xl font-semibold">{mode === "reset" ? "Reset password" : mode === "signin" ? "Sign in" : "Create account"}</h1>
           <p className="mt-1 text-sm text-muted-foreground">Needed to link Streamlabs & sync your hub.</p>
         </div>
 
@@ -92,19 +98,24 @@ function AuthPage() {
             <Label htmlFor="email">Email</Label>
             <Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
-          <div className="space-y-1">
+          {mode !== "reset" && <div className="space-y-1">
             <Label htmlFor="password">Password</Label>
             <Input id="password" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
-          </div>
+          </div>}
           <Button type="submit" className="w-full" disabled={busy}>
-            {mode === "signin" ? "Sign in" : "Create account"}
+            {mode === "reset" ? "Send reset link" : mode === "signin" ? "Sign in" : "Create account"}
           </Button>
         </form>
 
+        {mode === "signin" && (
+          <button type="button" className="text-sm text-primary hover:underline" onClick={() => setMode("reset")}>
+            Forgot password?
+          </button>
+        )}
         <p className="text-center text-sm text-muted-foreground">
-          {mode === "signin" ? "New here?" : "Already have an account?"}{" "}
+          {mode === "signin" ? "New here?" : ""}{" "}
           <button className="text-primary hover:underline" onClick={() => setMode(mode === "signin" ? "signup" : "signin")}>
-            {mode === "signin" ? "Create account" : "Sign in"}
+            {mode === "signin" ? "Create account" : "Back to sign in"}
           </button>
         </p>
       </div>
