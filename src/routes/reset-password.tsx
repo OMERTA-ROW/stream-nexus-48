@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
+import { clearRecovery, useRecoveryUserId } from "@/lib/password-recovery";
 
 export const Route = createFileRoute("/reset-password")({
   ssr: false,
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/reset-password")({
 });
 
 function ResetPassword() {
-  const [recoveryUserId, setRecoveryUserId] = useState<string | null>(null);
+  const recoveryUserId = useRecoveryUserId();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [code, setCode] = useState("");
@@ -20,17 +21,6 @@ function ResetPassword() {
   const [busy, setBusy] = useState(false);
   const [complete, setComplete] = useState(false);
 
-  useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY" && session?.user.id) {
-        setRecoveryUserId(session.user.id);
-        setMessage("Choose a new password.");
-      } else if (event === "SIGNED_OUT") {
-        setRecoveryUserId(null);
-      }
-    });
-    return () => data.subscription.unsubscribe();
-  }, []);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -69,7 +59,7 @@ function ResetPassword() {
       setPassword("");
       setConfirm("");
       setComplete(true);
-      setRecoveryUserId(null);
+      clearRecovery();
       setMessage("Password updated. You can now sign in.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Password reset failed. Try again.");

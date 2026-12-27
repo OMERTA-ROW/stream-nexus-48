@@ -1,3 +1,4 @@
+import "@/lib/password-recovery";
 import { OwnerFinanceLink } from "@/components/owner-finance-link";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ErrorComponentProps } from "@tanstack/react-router";
