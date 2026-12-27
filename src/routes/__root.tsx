@@ -1,3 +1,4 @@
+import { OwnerFinanceLink } from "@/components/owner-finance-link";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import {
@@ -128,6 +129,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <OwnerFinanceLink />
       <Toaster position="top-center" richColors />
     </QueryClientProvider>
   );
