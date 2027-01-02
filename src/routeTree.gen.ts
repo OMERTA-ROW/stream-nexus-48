@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DevelopersRouteImport } from './routes/developers'
 import { Route as FinanceRouteImport } from './routes/finance'
 import { Route as HubRouteImport } from './routes/hub'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -19,6 +20,10 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as RCodeRouteImport } from './routes/r.$code'
+import { Route as ApiPublicNeuroConnectRouteImport } from './routes/api/public/neuro/connect'
+import { Route as ApiPublicNeuroKeysRouteImport } from './routes/api/public/neuro/keys'
+import { Route as ApiPublicNeuroUpdateRouteImport } from './routes/api/public/neuro/update'
+import { Route as ApiPublicV1AccountRouteImport } from './routes/api/public/v1/account'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -32,6 +37,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevelopersRoute = DevelopersRouteImport.update({
+  id: '/developers',
+  path: '/developers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FinanceRoute = FinanceRouteImport.update({
@@ -69,10 +79,31 @@ const RCodeRoute = RCodeRouteImport.update({
   path: '/r/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicNeuroConnectRoute = ApiPublicNeuroConnectRouteImport.update({
+  id: '/api/public/neuro/connect',
+  path: '/api/public/neuro/connect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicNeuroKeysRoute = ApiPublicNeuroKeysRouteImport.update({
+  id: '/api/public/neuro/keys',
+  path: '/api/public/neuro/keys',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicNeuroUpdateRoute = ApiPublicNeuroUpdateRouteImport.update({
+  id: '/api/public/neuro/update',
+  path: '/api/public/neuro/update',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV1AccountRoute = ApiPublicV1AccountRouteImport.update({
+  id: '/api/public/v1/account',
+  path: '/api/public/v1/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/developers': typeof DevelopersRoute
   '/finance': typeof FinanceRoute
   '/hub': typeof HubRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -80,10 +111,15 @@ export interface FileRoutesByFullPath {
   '/verify': typeof VerifyRoute
   '/account': typeof AuthenticatedAccountRoute
   '/r/$code': typeof RCodeRoute
+  '/api/public/neuro/connect': typeof ApiPublicNeuroConnectRoute
+  '/api/public/neuro/keys': typeof ApiPublicNeuroKeysRoute
+  '/api/public/neuro/update': typeof ApiPublicNeuroUpdateRoute
+  '/api/public/v1/account': typeof ApiPublicV1AccountRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/developers': typeof DevelopersRoute
   '/finance': typeof FinanceRoute
   '/hub': typeof HubRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -91,12 +127,17 @@ export interface FileRoutesByTo {
   '/verify': typeof VerifyRoute
   '/account': typeof AuthenticatedAccountRoute
   '/r/$code': typeof RCodeRoute
+  '/api/public/neuro/connect': typeof ApiPublicNeuroConnectRoute
+  '/api/public/neuro/keys': typeof ApiPublicNeuroKeysRoute
+  '/api/public/neuro/update': typeof ApiPublicNeuroUpdateRoute
+  '/api/public/v1/account': typeof ApiPublicV1AccountRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/developers': typeof DevelopersRoute
   '/finance': typeof FinanceRoute
   '/hub': typeof HubRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -104,12 +145,17 @@ export interface FileRoutesById {
   '/verify': typeof VerifyRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/r/$code': typeof RCodeRoute
+  '/api/public/neuro/connect': typeof ApiPublicNeuroConnectRoute
+  '/api/public/neuro/keys': typeof ApiPublicNeuroKeysRoute
+  '/api/public/neuro/update': typeof ApiPublicNeuroUpdateRoute
+  '/api/public/v1/account': typeof ApiPublicV1AccountRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth'
+    | '/developers'
     | '/finance'
     | '/hub'
     | '/reset-password'
@@ -117,10 +163,15 @@ export interface FileRouteTypes {
     | '/verify'
     | '/account'
     | '/r/$code'
+    | '/api/public/neuro/connect'
+    | '/api/public/neuro/keys'
+    | '/api/public/neuro/update'
+    | '/api/public/v1/account'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/developers'
     | '/finance'
     | '/hub'
     | '/reset-password'
@@ -128,11 +179,16 @@ export interface FileRouteTypes {
     | '/verify'
     | '/account'
     | '/r/$code'
+    | '/api/public/neuro/connect'
+    | '/api/public/neuro/keys'
+    | '/api/public/neuro/update'
+    | '/api/public/v1/account'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/developers'
     | '/finance'
     | '/hub'
     | '/reset-password'
@@ -140,18 +196,27 @@ export interface FileRouteTypes {
     | '/verify'
     | '/_authenticated/account'
     | '/r/$code'
+    | '/api/public/neuro/connect'
+    | '/api/public/neuro/keys'
+    | '/api/public/neuro/update'
+    | '/api/public/v1/account'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  DevelopersRoute: typeof DevelopersRoute
   FinanceRoute: typeof FinanceRoute
   HubRoute: typeof HubRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VerifyRoute: typeof VerifyRoute
   RCodeRoute: typeof RCodeRoute
+  ApiPublicNeuroConnectRoute: typeof ApiPublicNeuroConnectRoute
+  ApiPublicNeuroKeysRoute: typeof ApiPublicNeuroKeysRoute
+  ApiPublicNeuroUpdateRoute: typeof ApiPublicNeuroUpdateRoute
+  ApiPublicV1AccountRoute: typeof ApiPublicV1AccountRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -175,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/developers': {
+      id: '/developers'
+      path: '/developers'
+      fullPath: '/developers'
+      preLoaderRoute: typeof DevelopersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/finance': {
@@ -226,6 +298,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/neuro/connect': {
+      id: '/api/public/neuro/connect'
+      path: '/api/public/neuro/connect'
+      fullPath: '/api/public/neuro/connect'
+      preLoaderRoute: typeof ApiPublicNeuroConnectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/neuro/keys': {
+      id: '/api/public/neuro/keys'
+      path: '/api/public/neuro/keys'
+      fullPath: '/api/public/neuro/keys'
+      preLoaderRoute: typeof ApiPublicNeuroKeysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/neuro/update': {
+      id: '/api/public/neuro/update'
+      path: '/api/public/neuro/update'
+      fullPath: '/api/public/neuro/update'
+      preLoaderRoute: typeof ApiPublicNeuroUpdateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/account': {
+      id: '/api/public/v1/account'
+      path: '/api/public/v1/account'
+      fullPath: '/api/public/v1/account'
+      preLoaderRoute: typeof ApiPublicV1AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -244,12 +344,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  DevelopersRoute: DevelopersRoute,
   FinanceRoute: FinanceRoute,
   HubRoute: HubRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VerifyRoute: VerifyRoute,
   RCodeRoute: RCodeRoute,
+  ApiPublicNeuroConnectRoute: ApiPublicNeuroConnectRoute,
+  ApiPublicNeuroKeysRoute: ApiPublicNeuroKeysRoute,
+  ApiPublicNeuroUpdateRoute: ApiPublicNeuroUpdateRoute,
+  ApiPublicV1AccountRoute: ApiPublicV1AccountRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
