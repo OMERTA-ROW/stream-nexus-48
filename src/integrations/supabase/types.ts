@@ -24,6 +24,7 @@ export type Database = {
           plan: string
           uses: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -54,6 +55,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           lifetime?: boolean
@@ -82,6 +84,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -106,6 +109,7 @@ export type Database = {
           platform: string
           room_code: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           handle: string
@@ -136,6 +140,7 @@ export type Database = {
           created_at: string
           owner_id: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -153,7 +158,7 @@ export type Database = {
           access_token_ciphertext: string
           created_at: string
           expires_at: string | null
-          linked_platforms: Json
+          linked_platforms: NonNullable<Json>
           refresh_token_ciphertext: string | null
           socket_token_ciphertext: string | null
           streamlabs_display_name: string | null
@@ -161,11 +166,12 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           access_token_ciphertext: string
           created_at?: string
           expires_at?: string | null
-          linked_platforms?: Json
+          linked_platforms?: NonNullable<Json>
           refresh_token_ciphertext?: string | null
           socket_token_ciphertext?: string | null
           streamlabs_display_name?: string | null
@@ -177,7 +183,7 @@ export type Database = {
           access_token_ciphertext?: string
           created_at?: string
           expires_at?: string | null
-          linked_platforms?: Json
+          linked_platforms?: NonNullable<Json>
           refresh_token_ciphertext?: string | null
           socket_token_ciphertext?: string | null
           streamlabs_display_name?: string | null
@@ -195,6 +201,7 @@ export type Database = {
           platform: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           handle: string
